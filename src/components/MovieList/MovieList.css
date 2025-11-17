@@ -1,0 +1,140 @@
+.movie_list {
+  width: 100%;
+  padding: 60px 50px;
+  background: radial-gradient(circle at top, rgba(25, 25, 25, 0.95), #0f0f0f);
+  color: #fff;
+  min-height: 100vh;
+  backdrop-filter: blur(10px);
+}
+
+.movie_list_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 15px;
+  margin-bottom: 40px;
+}
+
+.movie_list_heading {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ff0000;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px rgba(229, 9, 20, 0.6);
+  position: relative;
+}
+
+.movie_list_heading::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 50%;
+  height: 3px;
+  background: linear-gradient(90deg, #ff0000, #ff4343);
+  border-radius: 4px;
+  box-shadow: 0 0 10px #ff0000;
+}
+
+
+.movie_list_fs {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.movie_filter {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  list-style: none;
+}
+
+.movie_filter_iter {
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 16px;
+  color: #fff;
+  transition: all 0.3s ease;
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(6px);
+}
+
+.movie_filter_iter:hover {
+  border-color: #ff0000;
+  color: #ff0000;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+
+.movie_sorting {
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: rgba(25, 25, 25, 0.6);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(6px);
+}
+
+.movie_sorting:hover {
+  border-color: #ff0000;
+  color: #ff0000;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+
+.movie_cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 35px;
+  margin-top: 30px;
+  position: relative;
+  animation: fadeUp 0.8s ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@media (max-width: 900px) {
+  .movie_list {
+    padding: 40px 25px;
+  }
+
+  .movie_list_header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .movie_list_fs {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .movie_filter_iter {
+    font-size: 14px;
+    padding: 6px 14px;
+  }
+
+  .movie_sorting {
+    font-size: 14px;
+  }
+}
